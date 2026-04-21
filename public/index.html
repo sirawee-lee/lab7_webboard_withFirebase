@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Forum</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+    <div class="container-fluid px-3">
+      <a class="navbar-brand fw-bold" href="#">Simple Forum</a>
+      <div class="ms-auto">
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" id="accountDropdown"
+             role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Account
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li id="loginMenuItem">
+              <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a>
+            </li>
+            <li id="userInfoMenuItem" style="display:none">
+              <span class="dropdown-item-text small text-muted" id="currentUserEmail"></span>
+            </li>
+            <li id="logoutMenuItem" style="display:none">
+              <a class="dropdown-item text-danger" href="#" id="logoutBtn">Logout</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero / Jumbotron -->
+  <div class="container mt-3">
+    <div class="hero-section p-4 rounded text-white d-flex align-items-center">
+      <div class="hero-icon me-3">B</div>
+      <div>
+        <h4 class="mb-0 fw-bold">Lab 07 Simple Forum</h4>
+        <small class="opacity-75">Software Studio 2026 Spring</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert for not logged in -->
+  <div class="container mt-3" id="notLoggedInAlert" style="display:none">
+    <div class="alert alert-warning d-flex align-items-center gap-2 mb-0">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      <span>Please <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal">login</a> to view and post messages.</span>
+    </div>
+  </div>
+
+  <!-- Posts Container -->
+  <div class="container mt-3" id="postsContainer"></div>
+
+  <!-- New Post Form -->
+  <div class="container mt-3 mb-5">
+    <div class="card" id="newPostCard">
+      <div class="card-body">
+        <h5 class="card-title mb-3">New Post</h5>
+        <textarea class="form-control mb-2" id="postContent" rows="4"
+                  placeholder="Write something..." maxlength="500"></textarea>
+        <div class="d-flex justify-content-between align-items-center">
+          <small id="charCount" class="text-muted">0 / 500</small>
+          <button class="btn btn-success px-4" id="submitBtn">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">Account</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="nav nav-tabs mb-3" id="authTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="login-tab" data-bs-toggle="tab"
+                      data-bs-target="#loginTabPane" type="button" role="tab">Login</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="register-tab" data-bs-toggle="tab"
+                      data-bs-target="#registerTabPane" type="button" role="tab">Register</button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <!-- Login tab -->
+            <div class="tab-pane fade show active" id="loginTabPane" role="tabpanel">
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="loginEmail" placeholder="email@example.com">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" id="loginPassword" placeholder="Password">
+              </div>
+              <div id="loginError" class="alert alert-danger small py-2" style="display:none"></div>
+              <button type="button" class="btn btn-primary w-100" id="loginBtn">Login</button>
+            </div>
+            <!-- Register tab -->
+            <div class="tab-pane fade" id="registerTabPane" role="tabpanel">
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="registerEmail" placeholder="email@example.com">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" id="registerPassword" placeholder="At least 6 characters">
+              </div>
+              <div id="registerError" class="alert alert-danger small py-2" style="display:none"></div>
+              <div id="registerSuccess" class="alert alert-success small py-2" style="display:none">
+                Account created! You are now logged in.
+              </div>
+              <button type="button" class="btn btn-primary w-100" id="registerBtn">Create Account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Delete Post</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">Are you sure you want to delete this post?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger btn-sm" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
